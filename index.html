@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="政策羅針盤ラボ ― 特定非営利活動法人 政策羅針盤（設立準備中）の発信媒体。一次資料に基づく政策解説と、先進的な政策提案を発信します。" />
+<link rel="icon" href="data:," />
+<title>政策羅針盤ラボ｜特定非営利活動法人 政策羅針盤（設立準備中）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#12263f;
+    --navy-2:#0c1a2c;
+    --navy-3:#1b3656;
+    --ink:#1d2733;
+    --muted:#5b6a7a;
+    --line:#d9dee6;
+    --paper:#ffffff;
+    --paper-2:#f4f6f9;
+    --gold:#b08a3e;
+    --gold-soft:#c9a961;
+    --hero-ink:#eef2f7;
+    --hero-muted:#a9bccd;
+    --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    --latin:"Spectral",Georgia,serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e6ebf2;
+      --muted:#9fb0c2;
+      --line:#2a3b50;
+      --paper:#0d1826;
+      --paper-2:#111f31;
+      --gold:#c9a961;
+      --gold-soft:#d8bc7d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-inner{display:flex;align-items:center;gap:20px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;padding:6px 0}
+  .brand svg{width:34px;height:34px;flex-shrink:0}
+  .brand-text{line-height:1.3}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.14em;color:var(--ink)}
+  .brand-sub{font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+  nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
+  nav.main a{
+    text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.06em;
+    padding:10px 12px;border-radius:4px;color:var(--muted);white-space:nowrap;
+  }
+  nav.main a:hover{color:var(--ink);background:var(--paper-2)}
+  .badge-prep{
+    margin-left:10px;flex-shrink:0;
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;
+    color:var(--gold);border:1px solid var(--gold);border-radius:999px;
+    padding:5px 12px;white-space:nowrap;
+  }
+  @media (max-width:760px){
+    nav.main{display:none}
+    .badge-prep{margin-left:auto}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(201,169,97,.16), transparent 60%),
+      linear-gradient(160deg,var(--navy-3) 0%,var(--navy) 46%,var(--navy-2) 100%);
+    color:var(--hero-ink);
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);
+    opacity:.55;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+    gap:40px;align-items:center;
+    padding:84px 0 76px;
+    position:relative;z-index:1;
+  }
+  .hero-eyebrow{
+    font-family:var(--latin);font-size:13px;letter-spacing:.34em;
+    color:var(--gold-soft);text-transform:uppercase;margin:0 0 26px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .hero-eyebrow::before{content:"";width:44px;height:1px;background:var(--gold-soft);opacity:.7}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(32px,5.2vw,52px);
+    line-height:1.5;letter-spacing:.04em;margin:0 0 28px;
+  }
+  .hero h1 .accent{color:var(--gold-soft)}
+  .hero-lead{font-size:16.5px;line-height:2.05;color:var(--hero-muted);margin:0 0 36px;max-width:34em}
+  .hero-lead strong{color:var(--hero-ink);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    min-height:48px;padding:12px 26px;border-radius:3px;
+    font-size:14.5px;font-weight:700;letter-spacing:.08em;text-decoration:none;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn-gold{background:var(--gold);color:#14100a;border:1px solid var(--gold)}
+  .btn-gold:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border:1px solid rgba(238,242,247,.4)}
+  .btn-ghost:hover{border-color:var(--hero-ink)}
+  .hero-meta{
+    margin-top:44px;padding-top:22px;border-top:1px solid rgba(238,242,247,.16);
+    display:flex;flex-wrap:wrap;gap:10px 36px;
+    font-size:12.5px;letter-spacing:.1em;color:var(--hero-muted);
+  }
+  .hero-meta b{color:var(--hero-ink);font-weight:500}
+  .hero-meta .latin{font-family:var(--latin);letter-spacing:.14em}
+
+  .compass-box{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .compass{width:min(340px,72vw);height:auto;display:block}
+  .compass .needle{transform-origin:200px 200px;transition:transform .15s linear}
+  .compass-caption{
+    font-family:var(--latin);font-size:12px;letter-spacing:.3em;
+    color:var(--hero-muted);text-transform:uppercase;text-align:center;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;padding:60px 0 56px;gap:48px}
+    .compass{width:min(260px,66vw)}
+  }
+
+  /* ---------- notice ---------- */
+  .notice{background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .notice-inner{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:22px 0;font-size:14px;color:var(--muted);line-height:1.9;
+  }
+  .notice-tag{
+    flex-shrink:0;margin-top:3px;
+    font-size:11px;font-weight:700;letter-spacing:.16em;
+    color:var(--paper);background:var(--gold);
+    padding:3px 10px;border-radius:2px;
+  }
+  @media (prefers-color-scheme: dark){ .notice-tag{color:#14100a} }
+  .notice p{margin:0}
+  .notice strong{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section.alt{background:var(--paper-2)}
+  .sec-head{margin-bottom:48px;max-width:44em}
+  .sec-label{
+    font-family:var(--latin);font-size:12.5px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 14px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .sec-label::after{content:"";width:40px;height:1px;background:var(--gold);opacity:.6}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:600;letter-spacing:.05em;
+    font-size:clamp(25px,3.6vw,34px);line-height:1.55;margin:0 0 18px;
+  }
+  .sec-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:2}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+  .about-body p{margin:0 0 22px;font-size:15.5px;line-height:2.1}
+  .about-body p:last-child{margin-bottom:0}
+  .about-body .lead-line{
+    font-family:var(--serif);font-size:19px;line-height:1.9;letter-spacing:.03em;
+  }
+  .principles{border-top:2px solid var(--ink)}
+  .principle{
+    display:grid;grid-template-columns:64px 1fr;gap:18px;
+    padding:24px 4px;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .principle .kanji{
+    font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.2;
+    color:var(--gold);text-align:center;
+    border:1px solid var(--line);border-radius:50%;
+    width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+    background:var(--paper);
+  }
+  .principle h3{margin:2px 0 6px;font-size:16px;letter-spacing:.06em}
+  .principle p{margin:0;font-size:14px;color:var(--muted);line-height:1.9}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;gap:44px} }
+
+  /* activities */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--paper)}
+  .pillar{padding:40px 34px 44px;position:relative}
+  .pillar + .pillar{border-left:1px solid var(--line)}
+  .pillar .num{
+    font-family:var(--latin);font-size:15px;letter-spacing:.24em;color:var(--gold);
+    margin:0 0 20px;display:flex;align-items:center;gap:12px;
+  }
+  .pillar .num::after{content:"";flex:1;height:1px;background:var(--line)}
+  .pillar h3{
+    font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.05em;
+    line-height:1.6;margin:0 0 16px;
+  }
+  .pillar p{margin:0 0 20px;font-size:14.5px;color:var(--muted);line-height:2}
+  .pillar ul{margin:0;padding:0;list-style:none}
+  .pillar li{
+    font-size:13.5px;padding:9px 0 9px 20px;position:relative;
+    border-top:1px dashed var(--line);line-height:1.7;
+  }
+  .pillar li::before{
+    content:"";position:absolute;left:2px;top:19px;
+    width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);
+  }
+  @media (max-width:860px){
+    .pillars{grid-template-columns:1fr}
+    .pillar + .pillar{border-left:none;border-top:1px solid var(--line)}
+    .pillar{padding:34px 26px 38px}
+  }
+
+  /* themes */
+  .themes{margin-top:56px}
+  .themes h3{
+    font-size:14px;letter-spacing:.2em;font-weight:700;margin:0 0 20px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .themes h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .theme-list{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+  .theme-list li{
+    font-family:var(--serif);font-size:15.5px;letter-spacing:.06em;
+    border:1px solid var(--line);background:var(--paper);
+    padding:12px 22px;border-radius:999px;
+  }
+  .themes-note{margin:18px 0 0;font-size:13px;color:var(--muted)}
+
+  /* editorial */
+  .policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .policy{background:var(--paper);padding:34px 36px}
+  .policy .p-num{
+    font-family:var(--latin);font-size:13px;letter-spacing:.26em;color:var(--gold);margin:0 0 12px;
+  }
+  .policy h3{font-family:var(--serif);font-size:18.5px;font-weight:600;letter-spacing:.05em;margin:0 0 12px}
+  .policy p{margin:0;font-size:14.5px;color:var(--muted);line-height:2}
+  .policy.wide{grid-column:1 / -1}
+  @media (max-width:760px){
+    .policy-grid{grid-template-columns:1fr}
+    .policy{padding:28px 24px}
+  }
+
+  /* outline */
+  .outline-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+  table.outline{width:100%;border-collapse:collapse;font-size:15px}
+  table.outline th,table.outline td{
+    text-align:left;vertical-align:top;
+    padding:18px 6px;border-bottom:1px solid var(--line);line-height:1.85;
+  }
+  table.outline tr:first-child th,table.outline tr:first-child td{border-top:2px solid var(--ink)}
+  table.outline th{width:9.5em;font-weight:700;letter-spacing:.08em;font-size:13.5px;padding-top:21px}
+  table.outline td{color:var(--muted)}
+  table.outline td strong{color:var(--ink);font-weight:700}
+  table.outline .latin{font-family:var(--latin);letter-spacing:.06em}
+  .outline-side p{margin:0 0 20px;font-size:15px;color:var(--muted);line-height:2.05}
+  .outline-side .quote{
+    font-family:var(--serif);font-size:19px;line-height:1.95;letter-spacing:.03em;
+    color:var(--ink);margin:0 0 24px;
+    padding-left:22px;border-left:3px solid var(--gold);
+  }
+  @media (max-width:860px){ .outline-grid{grid-template-columns:1fr;gap:40px} }
+
+  /* footer */
+  footer.site{
+    background:var(--navy-2);color:var(--hero-muted);
+    padding:64px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .footer-grid{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start}
+  .footer-brand{display:flex;gap:14px;align-items:center}
+  .footer-brand svg{width:40px;height:40px}
+  .footer-name{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.16em;color:var(--hero-ink);line-height:1.4}
+  .footer-sub{font-size:11.5px;letter-spacing:.16em}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:6px 26px}
+  .footer-nav a{
+    color:var(--hero-muted);text-decoration:none;font-size:13.5px;letter-spacing:.08em;
+    padding:8px 2px;display:inline-block;
+  }
+  .footer-nav a:hover{color:var(--hero-ink)}
+  .footer-bottom{
+    margin-top:48px;padding-top:24px;border-top:1px solid rgba(238,242,247,.14);
+    display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;
+    font-size:12px;letter-spacing:.1em;
+  }
+  .footer-bottom .latin{font-family:var(--latin)}
+
+  @media (max-width:640px){
+    section{padding:60px 0}
+    .wrap{padding:0 20px}
+    .hero h1{font-size:29px;letter-spacing:.02em}
+    .hero-lead{font-size:15.5px}
+    .notice-inner{flex-direction:column;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top" aria-label="政策羅針盤ラボ トップへ">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#b08a3e" stroke-width="3"/>
+        <polygon points="50,10 57,50 50,90 43,50" style="fill:var(--ink)"/>
+        <polygon points="10,50 50,43 90,50 50,57" fill="#b08a3e" opacity=".75"/>
+        <circle cx="50" cy="50" r="5" fill="#b08a3e"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">政策羅針盤ラボ</span><br>
+        <span class="brand-sub">SEISAKU RASHINBAN LAB</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="ページ内メニュー">
+      <a href="#about">私たちについて</a>
+      <a href="#activities">活動</a>
+      <a href="#policy">編集方針</a>
+      <a href="#outline">団体概要</a>
+    </nav>
+    <span class="badge-prep">設立準備中</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow">Policy Compass</p>
+        <h1>わかりにくい政治を、<br><span class="accent">一次資料</span>から読み解く。</h1>
+        <p class="hero-lead">
+          <strong>政策羅針盤ラボ</strong>は、特定非営利活動法人 政策羅針盤（設立準備中）の発信媒体です。
+          予算書、議会議事録、統計、法令――原典にあたり、事実と意見を分け、出典を示して、
+          政治と政策の現在地を確かめる。羅針盤のように、進むべき方角を考えるための材料をお届けします。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#activities">活動の三本柱</a>
+          <a class="btn btn-ghost" href="#policy">編集方針を読む</a>
+        </div>
+        <div class="hero-meta">
+          <span>主たる事務所（予定）<b>大阪市内</b></span>
+          <span class="latin">seisaku-rashinban.org</span>
+        </div>
+      </div>
+      <div class="compass-box" aria-hidden="true">
+        <svg class="compass" viewBox="0 0 400 400" role="img" aria-label="羅針盤の図案">
+          <defs>
+            <radialGradient id="dial" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1e3a5c"/>
+              <stop offset="78%" stop-color="#152c47"/>
+              <stop offset="100%" stop-color="#0e2036"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="192" fill="url(#dial)" stroke="#c9a961" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="rgba(238,242,247,.28)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="128" fill="none" stroke="rgba(238,242,247,.16)" stroke-width="1"/>
+          <g id="ticks" stroke="rgba(238,242,247,.55)"></g>
+          <g font-family="Spectral, Georgia, serif" font-size="21" fill="#eef2f7" text-anchor="middle">
+            <text x="200" y="58">N</text>
+            <text x="352" y="208">E</text>
+            <text x="200" y="362">S</text>
+            <text x="48" y="208">W</text>
+          </g>
+          <g font-family="Spectral, Georgia, serif" font-size="12" fill="#a9bccd" text-anchor="middle">
+            <text x="306" y="102">NE</text>
+            <text x="306" y="312">SE</text>
+            <text x="94" y="312">SW</text>
+            <text x="94" y="102">NW</text>
+          </g>
+          <g opacity=".5">
+            <polygon points="200,86 214,200 200,314 186,200" fill="#a9bccd"/>
+            <polygon points="86,200 200,186 314,200 200,214" fill="#a9bccd"/>
+          </g>
+          <g class="needle" id="needle">
+            <polygon points="200,52 216,200 184,200" fill="#c9a961"/>
+            <polygon points="200,348 216,200 184,200" fill="#eef2f7" opacity=".85"/>
+          </g>
+          <circle cx="200" cy="200" r="13" fill="#0c1a2c" stroke="#c9a961" stroke-width="2"/>
+          <circle cx="200" cy="200" r="4" fill="#c9a961"/>
+        </svg>
+        <p class="compass-caption">Fact &nbsp;·&nbsp; Source &nbsp;·&nbsp; Direction</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- notice -->
+  <div class="notice">
+    <div class="wrap notice-inner">
+      <span class="notice-tag">お知らせ</span>
+      <p>
+        現在、<strong>特定非営利活動法人 政策羅針盤の設立に向けた準備</strong>を進めています。
+        活動の開始時期や内容の詳細は、決まり次第このページでお知らせします。
+      </p>
+    </div>
+  </div>
+
+  <!-- about -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">About</p>
+        <h2>現在地を確かめ、<br>方角を考えるために</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-body">
+          <p class="lead-line">政治の議論は、しばしば数字の出どころが見えないまま進んでいきます。</p>
+          <p>
+            予算の規模は大きいのか小さいのか。制度の仕組みは、誰にどう効くのか。
+            他の自治体や諸外国と比べて、どこが同じで、どこが違うのか。
+            そうした問いに答えるには、報道や解説のその先にある原典――一次資料にあたることが欠かせません。
+          </p>
+          <p>
+            政策羅針盤は、大阪を拠点に全国の政策課題を対象として、
+            一次資料に基づく解説と、先進的な政策提案の発信を行う非営利の活動を目指しています。
+            特定の政党や候補者を支持・応援することはありません。
+            判断の材料を、確かな形で市民の皆さまにお渡しすることが私たちの役割です。
+          </p>
+        </div>
+        <div class="principles" aria-label="三つの約束">
+          <div class="principle">
+            <span class="kanji" aria-hidden="true">原</span>
+            <div>
+              <h3>原典にあたる</h3>
+              <p>予算書・議事録・統計・法令など、一次資料を確認してから書きます。</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="kanji" aria-hidden="true">分</span>
+            <div>
+              <h3>事実と意見を分ける</h3>
+              <p>確認できた事実と、執筆者の見解・提案を、読み手に分かる形で区別します。</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="kanji" aria-hidden="true">示</span>
+            <div>
+              <h3>出典を示す</h3>
+              <p>数字と引用には出典を明記し、誰でも原典で確かめられるようにします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- activities -->
+  <section id="activities" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Activities</p>
+        <h2>活動の三本柱</h2>
+        <p>事業は、無理なく続けられる範囲に絞ります。解説、提案、そして対話の場。この三つを柱に、着実に積み重ねていきます。</p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <p class="num">01</p>
+          <h3>政策解説</h3>
+          <p>
+            わかりにくい政治・政策の仕組みを、一次資料に基づいて平易に解説します。
+            記事、動画、音声など、テーマに合った形で発信します。
+          </p>
+          <ul>
+            <li>予算・財政の読み解き</li>
+            <li>制度の仕組みと影響の整理</li>
+            <li>自治体間・国際比較</li>
+          </ul>
+        </article>
+
+        <article class="pillar">
+          <p class="num">02</p>
+          <h3>政策提案</h3>
+          <p>
+            先行事例や調査をもとに、先進的な政策提案を発信します。
+            提案の根拠と前提条件を示し、議論のたたき台となる形を目指します。
+          </p>
+          <ul>
+            <li>先進事例の調査と紹介</li>
+            <li>根拠を示した提言の公表</li>
+            <li>提言への反応の整理</li>
+          </ul>
+        </article>
+
+        <article class="pillar">
+          <p class="num">03</p>
+          <h3>市民講座・フォーラム</h3>
+          <p>
+            政策をテーマに、市民の皆さまと学び、語り合う場を開きます。
+            年4回程度の開催を想定し、内容は事前にこのページでご案内します。
+          </p>
+          <ul>
+            <li>テーマ別の市民講座</li>
+            <li>有識者を交えたフォーラム</li>
+            <li>開催記録の公開</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="themes">
+        <h3>関心領域</h3>
+        <ul class="theme-list">
+          <li>地方財政・自治体経営</li>
+          <li>人口減少社会</li>
+          <li>社会保障</li>
+          <li>都市と地域の未来</li>
+          <li>行政のデジタル化</li>
+        </ul>
+        <p class="themes-note">※ 取り上げるテーマは、準備の進み具合に応じて順次お知らせします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- editorial policy -->
+  <section id="policy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Editorial Policy</p>
+        <h2>編集方針</h2>
+        <p>読み手に信頼していただくために、発信のルールをあらかじめ公表します。</p>
+      </div>
+
+      <div class="policy-grid">
+        <article class="policy">
+          <p class="p-num">POLICY 01</p>
+          <h3>中立であること</h3>
+          <p>特定の政党・候補者を支持、応援、または反対する発信は行いません。政策そのものの是非を、根拠に基づいて論じます。</p>
+        </article>
+        <article class="policy">
+          <p class="p-num">POLICY 02</p>
+          <h3>一次資料を確かめること</h3>
+          <p>予算書、議会議事録、公式統計、法令などの原典を確認したうえで執筆します。確認できない事柄は、確認できないと明記します。</p>
+        </article>
+        <article class="policy">
+          <p class="p-num">POLICY 03</p>
+          <h3>事実と意見を区別すること</h3>
+          <p>確認できた事実と、執筆者の見解・提案は、見出しや表現で区別します。提案には、その根拠と前提条件を添えます。</p>
+        </article>
+        <article class="policy">
+          <p class="p-num">POLICY 04</p>
+          <h3>出典を明記すること</h3>
+          <p>数字、引用、他者の見解には出典を示します。読み手が原典にあたって確かめられることを、発信の条件とします。</p>
+        </article>
+        <article class="policy wide">
+          <p class="p-num">POLICY 05</p>
+          <h3>誤りは訂正すること</h3>
+          <p>
+            掲載内容に誤りが見つかった場合は、速やかに訂正し、訂正の事実と内容を明示します。
+            ご指摘は、活動開始後にご案内する窓口で受け付けます。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- outline -->
+  <section id="outline" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Outline</p>
+        <h2>団体概要</h2>
+      </div>
+      <div class="outline-grid">
+        <table class="outline">
+          <tbody>
+            <tr>
+              <th scope="row">法人名</th>
+              <td><strong>特定非営利活動法人 政策羅針盤</strong><br>（設立準備中）</td>
+            </tr>
+            <tr>
+              <th scope="row">発信媒体名</th>
+              <td><strong>政策羅針盤ラボ</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">主たる事務所</th>
+              <td>大阪市内（予定）</td>
+            </tr>
+            <tr>
+              <th scope="row">活動分野</th>
+              <td>政策解説・政策提案・市民講座／フォーラム</td>
+            </tr>
+            <tr>
+              <th scope="row">対象地域</th>
+              <td>全国（拠点は大阪）</td>
+            </tr>
+            <tr>
+              <th scope="row">ドメイン</th>
+              <td><span class="latin">seisaku-rashinban.org</span></td>
+            </tr>
+            <tr>
+              <th scope="row">お問い合わせ</th>
+              <td>窓口は準備中です。開設次第、このページでご案内します。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="outline-side">
+          <p class="quote">「非常にわかりにくい政治の状況などを、わかりやすく解説し、先進的な提案を発信すること」</p>
+          <p>
+            この一文が、政策羅針盤の出発点です。
+            解説の正確さと提案の新しさ、その両方を大切にしながら、
+            市民が政策を自分のこととして考えられる材料を届けていきます。
+          </p>
+          <p>
+            法人の設立手続きが整い、活動を開始できる段階になりましたら、
+            団体情報とあわせてこのページを更新します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#c9a961" stroke-width="3"/>
+          <polygon points="50,10 57,50 50,90 43,50" fill="#eef2f7"/>
+          <polygon points="10,50 50,43 90,50 50,57" fill="#c9a961" opacity=".8"/>
+          <circle cx="50" cy="50" r="5" fill="#c9a961"/>
+        </svg>
+        <div>
+          <div class="footer-name">政策羅針盤ラボ</div>
+          <div class="footer-sub">特定非営利活動法人 政策羅針盤（設立準備中）</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="#about">私たちについて</a>
+        <a href="#activities">活動</a>
+        <a href="#policy">編集方針</a>
+        <a href="#outline">団体概要</a>
+        <a href="#top">ページの先頭へ</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="latin">seisaku-rashinban.org</span>
+      <span>特定の政党・候補者を支持する団体ではありません</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Compass tick marks
+  var ticks = document.getElementById('ticks');
+  if (ticks) {
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 72; i++) {
+      var a = (i * 5) * Math.PI / 180;
+      var major = i % 18 === 0, mid = i % 6 === 0;
+      var r1 = major ? 150 : (mid ? 158 : 166), r2 = 176;
+      var line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', (200 + r1 * Math.sin(a)).toFixed(1));
+      line.setAttribute('y1', (200 - r1 * Math.cos(a)).toFixed(1));
+      line.setAttribute('x2', (200 + r2 * Math.sin(a)).toFixed(1));
+      line.setAttribute('y2', (200 - r2 * Math.cos(a)).toFixed(1));
+      line.setAttribute('stroke-width', major ? 2 : 1);
+      if (!major && !mid) line.setAttribute('opacity', '.45');
+      ticks.appendChild(line);
+    }
+  }
+
+  // Needle settles toward north, swaying gently; stills for reduced motion.
+  var needle = document.getElementById('needle');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (needle && !reduce) {
+    var target = -14, current = -38, t = 0;
+    (function sway(){
+      t += 0.008;
+      var goal = target + Math.sin(t) * 5 + Math.sin(t * 2.7) * 1.6;
+      current += (goal - current) * 0.02;
+      needle.style.transform = 'rotate(' + current.toFixed(2) + 'deg)';
+      requestAnimationFrame(sway);
+    })();
+  } else if (needle) {
+    needle.style.transform = 'rotate(-14deg)';
+  }
+})();
+</script>
+</body>
+</html>
