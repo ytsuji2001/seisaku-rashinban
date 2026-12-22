@@ -336,6 +336,18 @@
     .hero-lead{font-size:15.5px}
     .notice-inner{flex-direction:column;gap:10px}
   }
+  /* policy news */
+  .news-list{border-top:2px solid var(--ink)}
+  .news-item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:start}
+  .news-meta{font-size:12.5px;color:var(--muted);line-height:1.9}
+  .news-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);border-radius:2px;padding:1px 8px;margin-bottom:6px}
+  .news-item h3{margin:0 0 8px;font-size:16.5px;line-height:1.7;letter-spacing:.02em}
+  .news-item h3 a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .news-item h3 a:hover{border-bottom-color:var(--gold)}
+  .news-item p{margin:0;font-size:14px;color:var(--muted);line-height:1.95}
+  .news-item p b{color:var(--ink);font-weight:600}
+  .news-note{margin:20px 0 0;font-size:13px;color:var(--muted)}
+  @media (max-width:640px){ .news-item{grid-template-columns:1fr;gap:8px} }
 </style>
 </head>
 <body>
@@ -357,6 +369,7 @@
     <nav class="main" aria-label="ページ内メニュー">
       <a href="#about">私たちについて</a>
       <a href="#activities">活動</a>
+      <a href="#news">政策ニュース</a>
       <a href="#policy">編集方針</a>
       <a href="#outline">団体概要</a>
     </nav>
@@ -554,8 +567,63 @@
     </div>
   </section>
 
+  <!-- policy news -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Policy News</p>
+        <h2>政策ニュース・ピックアップ</h2>
+        <p>設立準備中のプレ活動として、国政と地方行政の政策ニュースから、暮らしと自治の仕組みに関わるものを選び、出典と「なぜ注目か」を添えて紹介します。特定の政党・候補者を支持・反対するものではありません。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-meta"><span class="news-tag">地方行政</span><br>2026年12月21日<br>出典：MediaDogs</div>
+          <div>
+            <h3><a href="https://mediadogs.jp/2026/12/21/sakai-council-referendum-special-ward/" target="_blank" rel="noopener">堺市議会、特別区設置に住民投票の義務付けを求める意見書を可決</a></h3>
+            <p>大阪市が特別区になった場合、隣の堺市は市全体を1つの特別区にすれば住民投票なしで移行できる規定があります。堺市議会は、その場合も住民投票を行うよう大都市法の改正を求める意見書を可決しました。<b>注目点：</b>政令市の廃止という大きな変更に、住民の直接の意思確認をどこまで求めるかという制度の根幹の論点です。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <div class="news-meta"><span class="news-tag">国政</span><br>2026年12月14日<br>出典：読売新聞</div>
+          <div>
+            <h3><a href="https://topics.smt.docomo.ne.jp/article/yomiuri/nation/yomiuri-20261214-GYT1T00486" target="_blank" rel="noopener">消費税減税・支援金法が成立、食料品は2027年4月から2年間1％に</a></h3>
+            <p>食料品の消費税率を2027年4月から2年間、8％から1％へ引き下げる法律が成立しました。終了後は中低所得の勤労者向け「就業者負担軽減支援金」が導入されます。<b>注目点：</b>社会保障の基幹財源である消費税を切り崩す形で、2年間で10兆円規模とされる財源をどう確保するかが年末の予算編成の焦点です。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <div class="news-meta"><span class="news-tag">地方行政</span><br>2026年12月14日<br>出典：日本経済新聞</div>
+          <div>
+            <h3><a href="https://www.nikkei.com/article/DGXZQOUF20ANY0Q6A121C2000000/" target="_blank" rel="noopener">泉佐野市・泉南市・阪南市・熊取町、合併協議を2027年1月開始へ</a></h3>
+            <p>大阪府南部の3市1町が、合併を視野に入れた協議を2027年1月に始めるにあたり、平成の大合併と同程度の国の財政支援や関空周辺の土地利用規制の見直しを府に要望しました。<b>注目点：</b>人口減少下で基礎自治体の規模と権限をどう設計するか、中核市移行で保健所や児童相談所を担えるかも含め、全国の自治体に通じるテーマです。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <div class="news-meta"><span class="news-tag">地方行政</span><br>2026年12月9日<br>出典：日本経済新聞</div>
+          <div>
+            <h3><a href="https://www.nikkei.com/article/DGXZQOUF096RL0Z01C26A2000000/" target="_blank" rel="noopener">副首都の運用、2030年末までは府市の連携協約で</a></h3>
+            <p>大阪府知事は、副首都の運用が始まる2028年4月から2030年末までは、大阪市との連携協約に基づいて運用する方針を府議会で示しました。副首都関連法は、特別区制度と連携協約の2つの地方行政体制を示しています。<b>注目点：</b>連携協約には府・市議会の議決が必要で、具体的な検討は来春の統一地方選後の議会体制に委ねられます。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <div class="news-meta"><span class="news-tag">国政</span><br>2026年11月24日<br>出典：第一ライフ資産運用経済研究所</div>
+          <div>
+            <h3><a href="https://www.dlri.co.jp/report/macro/684007.html" target="_blank" rel="noopener">社会保障改革の工程、高齢者窓口負担と介護2割負担の見直しへ</a></h3>
+            <p>経済財政諮問会議で、社会保障制度改革と令和9年度予算編成の基本方針が議論されました。高齢者医療の窓口負担見直しは2026年末までに工程表、介護保険の2割負担の判断基準見直しは2026年度中に結論、という日程が示されています。<b>注目点：</b>年齢一律から所得・資産に応じた負担へ、という転換が家計にどう効くかを数字で追う必要があります。</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="news-note">※ 紹介する記事の著作権は各出典に帰属します。見出しはリンク先の内容に基づく当ラボの要約です。更新は準備の進み具合に応じて行います（最終更新：2026年12月22日）。</p>
+    </div>
+  </section>
+
   <!-- editorial policy -->
-  <section id="policy">
+  <section id="policy" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">Editorial Policy</p>
@@ -597,7 +665,7 @@
   </section>
 
   <!-- outline -->
-  <section id="outline" class="alt">
+  <section id="outline">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">Outline</p>
@@ -672,6 +740,7 @@
       <nav class="footer-nav" aria-label="フッターメニュー">
         <a href="#about">私たちについて</a>
         <a href="#activities">活動</a>
+        <a href="#news">政策ニュース</a>
         <a href="#policy">編集方針</a>
         <a href="#outline">団体概要</a>
         <a href="#top">ページの先頭へ</a>
